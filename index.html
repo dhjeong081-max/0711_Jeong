@@ -90,10 +90,11 @@
     /*
       원본 v-image의 padding-bottom:100%와 동일한 정사각형 이미지 영역입니다.
     */
-    .cover {
+        .cover {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      /* aspect-ratio: 1 / 1;  <-- 이 줄을 삭제하세요 */
+      padding: 12px 12px 0; /* 두 번째 스샷처럼 상하좌우 여백을 주려면 추가 */
       overflow: hidden;
       background: #fff;
     }
@@ -112,9 +113,9 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: 100%;
+      height: auto;        /* 100% 대신 auto로 변경하여 원본 비율 유지 */
       display: block;
-      object-fit: cover;
+      object-fit: contain; /* cover 대신 contain으로 변경 */
       object-position: center;
     }
 
